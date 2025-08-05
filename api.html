@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Saba Api</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Happy Birthday Saba Api! 💖</h1>
+    <p>
+      You're not just my sister, you're my best friend, my support, and my biggest blessing.<br>
+      May your day be as amazing and beautiful as you are! 💫<br><br>
+      Wishing you all the love, laughter, and cake in the world! 🎂✨<br>
+      Love you always! 💕
+    </p>
+  </div>
+  <div class="hearts"></div>
+  <div class="sparkles"></div>
+  <img src="https://cdn.pixabay.com/photo/2016/11/29/10/07/birthday-1869163_1280.png" alt="Birthday Cake" class="decor cake">
+  <img src="https://cdn.pixabay.com/photo/2020/02/05/15/18/bouquet-4828942_1280.png" alt="Flower Bouquet" class="decor bouquet">
+  <div class="side-decor">
+    <img src="https://cdn.pixabay.com/photo/2017/11/10/05/29/gift-2930838_1280.png" class="left-side" alt="gift box">
+    <img src="https://cdn.pixabay.com/photo/2022/04/10/20/28/balloons-7125063_1280.png" class="right-side" alt="balloons">
+  </div>
+  <audio id="bg-music" autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c458fbf4a6.mp3?filename=happy-birthday-126718.mp3" type="audio/mpeg">
+  </audio>
+  <button onclick="startConfetti()">Click Me for a Surprise! 🎁</button>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <script>
+    function startConfetti() {
+      confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+    }
+    const heartsContainer = document.querySelector('.hearts');
+    const sparklesContainer = document.querySelector('.sparkles');
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 3 + Math.random() * 2 + 's';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+    function createSparkle() {
+      const sparkle = document.createElement('div');
+      sparkle.classList.add('sparkle');
+      sparkle.style.left = Math.random() * 100 + 'vw';
+      sparkle.style.animationDuration = 2 + Math.random() * 3 + 's';
+      sparklesContainer.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 5000);
+    }
+    setInterval(createHeart, 300);
+    setInterval(createSparkle, 200);
+  </script>
+</body>
+</html>
